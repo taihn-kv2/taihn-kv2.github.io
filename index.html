@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VTNet AI Slide Training</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --viettel-red: #E30613;
+      --red-dark: #B30000;
+      --black: #0A0A0A;
+      --dark: #1A1A1A;
+      --gray-1: #4A4A4A;
+      --gray-2: #7F7F7F;
+      --gray-3: #CCCCCC;
+      --gray-4: #F5F5F5;
+      --white: #FFFFFF;
+      --container: 1200px;
+      --radius: 20px;
+      --transition: all .2s ease-out;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(92%, var(--container));
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 900;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .section-desc {
+      color: var(--gray-1);
+      max-width: 700px;
+      margin-bottom: 50px;
+      font-size: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--viettel-red);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--gray-3);
+      color: var(--black);
+      background: var(--white);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--viettel-red);
+      color: var(--viettel-red);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eee;
+    }
+
+    .navbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--viettel-red);
+      line-height: 1;
+    }
+
+    .logo span {
+      display: block;
+      color: var(--black);
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: var(--gray-1);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--viettel-red);
+    }
+
+    .hero {
+      background: linear-gradient(to bottom, #fff, #fafafa);
+      padding-top: 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(227,6,19,.08);
+      color: var(--viettel-red);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1;
+      margin-bottom: 24px;
+      font-weight: 900;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--gray-1);
+      margin-bottom: 28px;
+    }
+
+    .hero-list {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .hero-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gray-1);
+    }
+
+    .hero-list li::before {
+      content: '●';
+      color: var(--viettel-red);
+      font-size: 12px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .badge {
+      background: var(--gray-4);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero-card {
+      background: var(--dark);
+      border-radius: 28px;
+      padding: 36px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: rgba(227,6,19,.3);
+      border-radius: 50%;
+      top: -80px;
+      right: -80px;
+      filter: blur(20px);
+    }
+
+    .mockup {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 20px;
+      color: var(--black);
+      box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    }
+
+    .mockup-top {
+      height: 10px;
+      width: 120px;
+      background: var(--viettel-red);
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+    }
+
+    .mockup-box {
+      height: 90px;
+      border-radius: 12px;
+      background: var(--gray-4);
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .tool-pill {
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .trust-bar {
+      background: var(--gray-4);
+      padding: 36px 0;
+    }
+
+    .trust-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .trust-item {
+      background: white;
+      padding: 18px 28px;
+      border-radius: 16px;
+      border: 1px solid #eee;
+      font-weight: 700;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #eee;
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,.06);
+    }
+
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(227,6,19,.08);
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 14px;
+      font-size: 22px;
+    }
+
+    .card p {
+      color: var(--gray-1);
+    }
+
+    .dark-section {
+      background: var(--dark);
+      color: white;
+    }
+
+    .dark-section .section-desc,
+    .dark-section p {
+      color: rgba(255,255,255,.75);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 24px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+      align-items: start;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .timeline-tag {
+      color: var(--viettel-red);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 24px;
+    }
+
+    .step {
+      background: var(--gray-4);
+      padding: 30px;
+      border-radius: 20px;
+    }
+
+    .step-number {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--viettel-red);
+      margin-bottom: 16px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 24px;
+    }
+
+    .score-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid #eee;
+    }
+
+    .score-card strong {
+      display: block;
+      font-size: 54px;
+      color: var(--viettel-red);
+      margin-top: 20px;
+    }
+
+    .faq {
+      display: grid;
+      gap: 18px;
+    }
+
+    .faq-item {
+      border: 1px solid #eee;
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .faq-item h4 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .cta-section {
+      background: var(--viettel-red);
+      color: white;
+      text-align: center;
+      border-radius: 32px;
+      padding: 80px 40px;
+    }
+
+    .cta-section p {
+      max-width: 760px;
+      margin: 20px auto 36px;
+      opacity: .9;
+      font-size: 18px;
+    }
+
+    footer {
+      background: var(--black);
+      color: rgba(255,255,255,.75);
+      padding: 70px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-title {
+      color: white;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 24px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid,
+      .cards-grid,
+      .steps,
+      .score-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-card {
+        min-height: auto;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    ::selection {
+      background: var(--viettel-red);
+      color: white;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 70px 0;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+  <meta name="description" content="Landing Page chương trình đào tạo AI nội bộ Viettel Networks" />
+  <meta name="theme-color" content="#E30613" />
+  <meta property="og:title" content="VTNet AI Slide Training" />
+  <meta property="og:description" content="Hướng dẫn tạo Slide bằng AI — Cơ bản và nâng cao" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/cover.jpg" />
+  <meta property="og:url" content="https://your-domain.vercel.app" />
+  <link rel="icon" href="./assets/favicon.ico" />
+</head>
+<body>
+<!--
+Deployment Guide:
+1. GitHub Pages:
+   - Push project lên GitHub
+   - Vào Settings > Pages
+   - Deploy branch main/root
+
+2. Vercel:
+   - Import GitHub repository
+   - Framework preset: Other
+   - Output directory: ./
+
+Recommended Structure:
+/
+├── index.html
+├── assets/
+│   ├── cover.jpg
+│   ├── favicon.ico
+│   └── images/
+└── README.md
+-->
+
+<header>
+  <div class="container navbar">
+    <div class="logo">
+      viettel
+      <span>networks</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#noi-dung">Nội dung khóa học</a>
+      <a href="#quyen-loi">Quyền lợi</a>
+      <a href="#faq">FAQ</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+
+    <a class="btn btn-primary" href="#dang-ky">Đăng ký tham gia</a>
+  </div>
+</header>
+
+<section class="hero" id="gioi-thieu">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">CHƯƠNG TRÌNH ĐÀO TẠO NỘI BỘ</div>
+      <h1>HƯỚNG DẪN TẠO SLIDE BẰNG AI</h1>
+      <p>
+        Ứng dụng AI để thiết kế slide chuyên nghiệp, đúng nhận diện thương hiệu Viettel — từ tạo nội dung, dàn trang đến thiết kế Landing Page và tự động hóa công việc.
+      </p>
+
+      <ul class="hero-list">
+        <li>Thực hành trực tiếp với Claude, Gemini, NotebookLM, Canva…</li>
+        <li>Không yêu cầu biết lập trình</li>
+        <li>Phù hợp cho CBCNV cần ứng dụng AI vào công việc hàng ngày</li>
+      </ul>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#dang-ky">Đăng ký ngay</a>
+        <a class="btn btn-secondary" href="#noi-dung">Xem nội dung khóa học</a>
+      </div>
+
+      <div class="hero-meta">
+        <div class="badge">Blended Learning | Online + Offline</div>
+        <div class="badge">08/05/2026 · 8h30 – 12h00</div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="mockup">
+        <div class="mockup-top"></div>
+        <div class="mockup-grid">
+          <div class="mockup-box"></div>
+          <div class="mockup-box"></div>
+          <div class="mockup-box"></div>
+        </div>
+      </div>
+
+      <div class="mockup">
+        <div class="mockup-top"></div>
+        <div class="mockup-grid">
+          <div class="mockup-box"></div>
+          <div class="mockup-box"></div>
+          <div class="mockup-box"></div>
+        </div>
+      </div>
+
+      <div class="tools">
+        <div class="tool-pill">Claude</div>
+        <div class="tool-pill">Gemini</div>
+        <div class="tool-pill">NotebookLM</div>
+        <div class="tool-pill">Canva</div>
+        <div class="tool-pill">Gamma</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-bar">
+  <div class="container trust-grid">
+    <div class="trust-item">Đào tạo nội bộ VTNet</div>
+    <div class="trust-item">Claude</div>
+    <div class="trust-item">Gemini</div>
+    <div class="trust-item">Canva</div>
+    <div class="trust-item">NotebookLM</div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">Lợi ích nổi bật</h2>
+    <p class="section-desc">
+      Chương trình tập trung vào ứng dụng AI thực tế trong công việc, giúp tăng tốc thiết kế và chuẩn hóa quy trình làm việc.
+    </p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Thiết kế Slide nhanh hơn</h3>
+        <p>Ứng dụng AI để xây dựng slide chuyên nghiệp trong thời gian ngắn.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Chuẩn hóa tài liệu</h3>
+        <p>Giúp AI hiểu đúng nội dung và tạo ra kết quả có cấu trúc rõ ràng.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Đúng nhận diện VTNet</h3>
+        <p>Thiết kế theo đúng guideline thương hiệu Viettel Networks.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Ứng dụng thực tế</h3>
+        <p>Áp dụng trực tiếp vào báo cáo, công việc và truyền thông nội bộ.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>AI Automation</h3>
+        <p>Tự động hóa các tác vụ lặp lại bằng Claude Skill và workflow AI.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Landing Page bằng AI</h3>
+        <p>Thiết kế Landing Page và public nhanh bằng GitHub.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section" id="noi-dung">
+  <div class="container">
+    <h2 class="section-title">Nội dung chương trình đào tạo</h2>
+    <p class="section-desc">
+      Từ cơ bản đến nâng cao, tập trung thực hành trực tiếp trên các công cụ AI hiện đại.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-tag">PHẦN CƠ BẢN</div>
+        <div>
+          <h3>Thiết kế Slide bằng AI</h3>
+          <p>Chuẩn hóa tài liệu · Tạo slide bằng Claude/Gemini/NotebookLM · Tinh chỉnh bằng Canva.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-tag">PHẦN NÂNG CAO</div>
+        <div>
+          <h3>Claude Skill & AI Automation</h3>
+          <p>Xây dựng workflow tự động hóa cho báo cáo, slide, công văn và tác vụ lặp lại.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-tag">LANDING PAGE</div>
+        <div>
+          <h3>Xây dựng Landing Page bằng AI</h3>
+          <p>Thiết kế landing page HTML và public nhanh bằng GitHub.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">Quy trình học tập & thực hành</h2>
+    <p class="section-desc">
+      Quy trình triển khai đơn giản, dễ tiếp cận cho cả người mới bắt đầu.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Chuẩn bị</h3>
+        <p>Chuẩn bị tài liệu và tài khoản AI cần thiết.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Thực hành</h3>
+        <p>Tham gia hướng dẫn trực tiếp cùng giảng viên.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Thiết kế</h3>
+        <p>Tạo Slide và Landing Page bằng AI.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">04</div>
+        <h3>Hoàn thiện</h3>
+        <p>Xuất bản sản phẩm và đánh giá đầu ra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quyen-loi">
+  <div class="container">
+    <h2 class="section-title">Yêu cầu đầu ra & quyền lợi học viên</h2>
+    <p class="section-desc">
+      Học viên hoàn thành sản phẩm thực tế và nhận bộ tài nguyên hỗ trợ ứng dụng AI trong công việc.
+    </p>
+
+    <div class="score-grid">
+      <div class="score-card">
+        <h3>Thiết kế Slide bằng AI</h3>
+        <p>01 sản phẩm thực hành hoàn chỉnh.</p>
+        <strong>8 ĐIỂM</strong>
+      </div>
+
+      <div class="score-card">
+        <h3>Landing Page</h3>
+        <p>01 Landing Page hoàn chỉnh phục vụ công việc thực tế.</p>
+        <strong>2 ĐIỂM</strong>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;" class="cards-grid">
+      <div class="card">
+        <h3>Chứng nhận nội bộ</h3>
+        <p>Hoàn thành chương trình đào tạo theo chuẩn VTNet.</p>
+      </div>
+
+      <div class="card">
+        <h3>Bộ Prompt mẫu</h3>
+        <p>Có thể sử dụng ngay cho công việc hàng ngày.</p>
+      </div>
+
+      <div class="card">
+        <h3>Tài liệu mở rộng</h3>
+        <p>Claude for Excel, Word, Chrome Extension và các use case thực tế.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <h2 class="section-title">FAQ</h2>
+    <p class="section-desc">
+      Một số câu hỏi thường gặp trước khi tham gia chương trình.
+    </p>
+
+    <div class="faq">
+      <div class="faq-item">
+        <h4>Khóa học có yêu cầu biết lập trình không?</h4>
+        <p>Không. Nội dung được thiết kế phù hợp cho người mới bắt đầu.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Có cần tài khoản AI trả phí không?</h4>
+        <p>Khuyến khích có để trải nghiệm đầy đủ tính năng.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Học online được không?</h4>
+        <p>Có. Chương trình triển khai theo hình thức Blended Learning.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Có sản phẩm thực hành không?</h4>
+        <p>Có. Học viên phải hoàn thiện Slide AI và Landing Page.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Có chứng nhận hoàn thành không?</h4>
+        <p>Có. Học viên hoàn thành đầu ra sẽ nhận xác nhận nội bộ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dang-ky">
+  <div class="container">
+    <div class="cta-section">
+      <h2 class="section-title">SẴN SÀNG ỨNG DỤNG AI VÀO CÔNG VIỆC?</h2>
+      <p>
+        Tham gia chương trình để thiết kế slide chuyên nghiệp, xây dựng landing page và tự động hóa công việc bằng AI.
+      </p>
+
+      <a class="btn btn-secondary" style="background:white;color:#E30613;border:none;" href="#lien-he">
+        Đăng ký tham gia ngay
+      </a>
+
+      <p style="margin-top:20px;font-size:14px;opacity:.8;">
+        Hạn đăng ký trước ngày 06/05/2026
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer id="lien-he">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:20px;">
+          viettel
+          <span style="color:white;">networks</span>
+        </div>
+        <p>
+          Chương trình đào tạo nội bộ hướng dẫn ứng dụng AI trong thiết kế Slide và Landing Page.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-title">Thông tin liên hệ</div>
+        <p>Nguyễn Hữu Tài</p>
+        <p>Phòng Tổng hợp – Tổng Công ty Mạng lưới</p>
+        <p>0985009627</p>
+        <p>taihn@viettel.com.vn</p>
+      </div>
+
+      <div>
+        <div class="footer-title">Thông tin bổ sung</div>
+        <p>[CẦN BỔ SUNG] Chính sách bảo mật</p>
+        <p>[CẦN BỔ SUNG] Điều khoản sử dụng</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Viettel Networks — Internal Training Program
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
