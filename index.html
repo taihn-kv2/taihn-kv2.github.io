@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VTNet AI Slide Training</title>
+  <title>VTNet — Đồng Bộ Dữ Liệu Tài Sản Trên SAP</title>
+  <meta name="description" content="Báo cáo kết quả triển khai đồng bộ dữ liệu tài sản Quý 2/2025 của Viettel Networks." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --viettel-red: #E30613;
       --red-dark: #B30000;
+      --red-light: #FF2D2D;
       --black: #0A0A0A;
       --dark: #1A1A1A;
       --gray-1: #4A4A4A;
@@ -18,9 +22,10 @@
       --gray-3: #CCCCCC;
       --gray-4: #F5F5F5;
       --white: #FFFFFF;
-      --container: 1200px;
-      --radius: 20px;
-      --transition: all .2s ease-out;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.06);
+      --transition: all 0.2s ease-out;
+      --max-width: 1240px;
     }
 
     * {
@@ -29,10 +34,14 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Roboto', Arial, sans-serif;
+      color: var(--gray-1);
       background: var(--white);
-      color: var(--black);
       line-height: 1.6;
       overflow-x: hidden;
     }
@@ -48,43 +57,44 @@
     }
 
     .container {
-      width: min(92%, var(--container));
-      margin: 0 auto;
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
     }
 
     section {
-      padding: 90px 0;
+      padding: 96px 0;
     }
 
     .section-title {
-      font-size: clamp(32px, 4vw, 44px);
-      font-weight: 900;
-      margin-bottom: 20px;
-      line-height: 1.1;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 18px;
+      line-height: 1.15;
     }
 
-    .section-desc {
-      color: var(--gray-1);
-      max-width: 700px;
-      margin-bottom: 50px;
+    .section-subtitle {
       font-size: 18px;
+      color: var(--gray-2);
+      max-width: 720px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
       padding: 16px 28px;
       border-radius: 999px;
       font-weight: 700;
       transition: var(--transition);
       cursor: pointer;
+      border: none;
     }
 
     .btn-primary {
       background: var(--viettel-red);
       color: var(--white);
+      box-shadow: var(--shadow);
     }
 
     .btn-primary:hover {
@@ -103,807 +113,814 @@
       color: var(--viettel-red);
     }
 
-    header {
+    .navbar {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255,255,255,.92);
-      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid #eee;
     }
 
-    .navbar {
-      height: 82px;
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      min-height: 80px;
+      gap: 24px;
     }
 
     .logo {
-      font-size: 34px;
-      font-weight: 900;
-      color: var(--viettel-red);
-      line-height: 1;
-    }
-
-    .logo span {
-      display: block;
-      color: var(--black);
-      font-size: 18px;
-      letter-spacing: 1px;
-    }
-
-    .nav-links {
       display: flex;
-      gap: 30px;
       align-items: center;
+      gap: 14px;
+      font-weight: 900;
+      color: var(--black);
     }
 
-    .nav-links a {
-      font-weight: 500;
+    .logo img {
+      width: 150px;
+      object-fit: contain;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-menu a {
       color: var(--gray-1);
+      font-weight: 500;
       transition: var(--transition);
     }
 
-    .nav-links a:hover {
+    .nav-menu a:hover {
       color: var(--viettel-red);
     }
 
     .hero {
-      background: linear-gradient(to bottom, #fff, #fafafa);
-      padding-top: 70px;
+      padding-top: 72px;
+      background: linear-gradient(to bottom, #ffffff, #fafafa);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.1fr .9fr;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
       align-items: center;
-      gap: 60px;
     }
 
     .eyebrow {
-      display: inline-block;
-      background: rgba(227,6,19,.08);
-      color: var(--viettel-red);
-      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 14px;
+      background: rgba(227,6,19,0.08);
+      color: var(--viettel-red);
       font-weight: 700;
       margin-bottom: 24px;
     }
 
     .hero h1 {
-      font-size: clamp(42px, 6vw, 72px);
-      line-height: 1;
+      font-size: clamp(44px, 7vw, 72px);
+      line-height: 1.05;
+      color: var(--black);
       margin-bottom: 24px;
       font-weight: 900;
     }
 
     .hero p {
-      font-size: 20px;
+      font-size: 18px;
       color: var(--gray-1);
-      margin-bottom: 28px;
-    }
-
-    .hero-list {
-      list-style: none;
-      display: grid;
-      gap: 16px;
-      margin-bottom: 34px;
-    }
-
-    .hero-list li {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--gray-1);
-    }
-
-    .hero-list li::before {
-      content: '●';
-      color: var(--viettel-red);
-      font-size: 12px;
+      margin-bottom: 36px;
+      max-width: 620px;
     }
 
     .hero-actions {
       display: flex;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 30px;
+      margin-bottom: 40px;
     }
 
-    .hero-meta {
+    .hero-metrics {
       display: flex;
+      gap: 24px;
       flex-wrap: wrap;
-      gap: 14px;
     }
 
-    .badge {
-      background: var(--gray-4);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
+    .metric-inline strong {
+      display: block;
+      font-size: 28px;
+      color: var(--viettel-red);
     }
 
-    .hero-card {
-      background: var(--dark);
+    .hero-visual {
+      background: var(--white);
+      border: 1px solid #eee;
       border-radius: 28px;
-      padding: 36px;
-      color: white;
-      position: relative;
-      overflow: hidden;
-      min-height: 520px;
+      padding: 32px;
+      box-shadow: var(--shadow);
     }
 
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      width: 240px;
-      height: 240px;
-      background: rgba(227,6,19,.3);
-      border-radius: 50%;
-      top: -80px;
-      right: -80px;
-      filter: blur(20px);
-    }
-
-    .mockup {
-      background: white;
+    .dashboard-card {
+      background: var(--gray-4);
       border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 20px;
-      color: var(--black);
-      box-shadow: 0 10px 30px rgba(0,0,0,.15);
-    }
-
-    .mockup-top {
-      height: 10px;
-      width: 120px;
-      background: var(--viettel-red);
-      border-radius: 999px;
+      padding: 24px;
       margin-bottom: 18px;
     }
 
-    .mockup-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 10px;
+    .dashboard-card:last-child {
+      margin-bottom: 0;
     }
 
-    .mockup-box {
-      height: 90px;
-      border-radius: 12px;
-      background: var(--gray-4);
-    }
-
-    .tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .tool-pill {
-      padding: 10px 14px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 999px;
+    .dashboard-label {
       font-size: 14px;
+      color: var(--gray-2);
+      margin-bottom: 10px;
     }
 
-    .trust-bar {
-      background: var(--gray-4);
-      padding: 36px 0;
+    .dashboard-value {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--black);
     }
 
-    .trust-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-      align-items: center;
+    .dashboard-progress {
+      width: 100%;
+      height: 10px;
+      background: #e5e5e5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 18px;
     }
 
-    .trust-item {
-      background: white;
-      padding: 18px 28px;
-      border-radius: 16px;
-      border: 1px solid #eee;
-      font-weight: 700;
+    .dashboard-progress span {
+      display: block;
+      width: 117%;
+      max-width: 100%;
+      height: 100%;
+      background: var(--viettel-red);
     }
 
-    .cards-grid {
+    .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(3,1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 24px;
     }
 
-    .card {
-      background: white;
-      border: 1px solid #eee;
+    .metric-card {
+      padding: 32px;
       border-radius: var(--radius);
-      padding: 30px;
+      background: var(--white);
+      border: 1px solid #eee;
+      box-shadow: var(--shadow);
       transition: var(--transition);
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(0,0,0,.06);
+    .metric-card:hover,
+    .benefit-card:hover,
+    .issue-card:hover,
+    .solution-card:hover,
+    .step-card:hover {
+      transform: scale(1.02);
     }
 
-    .card-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: rgba(227,6,19,.08);
+    .metric-card h3 {
+      font-size: 42px;
+      color: var(--viettel-red);
+      margin-bottom: 8px;
+    }
+
+    .benefits-grid,
+    .issues-grid,
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .benefit-card,
+    .issue-card,
+    .solution-card {
+      border-radius: var(--radius);
+      padding: 32px;
+      background: var(--white);
+      border: 1px solid #eee;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .benefit-icon,
+    .issue-icon,
+    .solution-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(227,6,19,0.08);
+      color: var(--viettel-red);
+      font-size: 24px;
       margin-bottom: 20px;
     }
 
-    .card h3 {
-      margin-bottom: 14px;
-      font-size: 22px;
+    .benefit-card h3,
+    .issue-card h3,
+    .solution-card h3,
+    .step-card h3 {
+      font-size: 24px;
+      color: var(--black);
+      margin-bottom: 12px;
     }
 
-    .card p {
-      color: var(--gray-1);
-    }
-
-    .dark-section {
-      background: var(--dark);
-      color: white;
-    }
-
-    .dark-section .section-desc,
-    .dark-section p {
-      color: rgba(255,255,255,.75);
-    }
-
-    .timeline {
-      display: grid;
-      gap: 24px;
-    }
-
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 24px;
-      align-items: start;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(255,255,255,.1);
-    }
-
-    .timeline-tag {
-      color: var(--viettel-red);
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 24px;
-    }
-
-    .step {
+    .analysis-section {
       background: var(--gray-4);
-      padding: 30px;
-      border-radius: 20px;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .analysis-card {
+      background: var(--white);
+      padding: 36px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .analysis-card h3 {
+      font-size: 28px;
+      color: var(--black);
+      margin-bottom: 18px;
+    }
+
+    .chart {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e5e5e5;
+      margin-top: 24px;
+    }
+
+    .chart span {
+      display: block;
+      height: 100%;
+      background: var(--viettel-red);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      margin-top: 56px;
+    }
+
+    .step-card {
+      position: relative;
+      background: var(--white);
+      border: 1px solid #eee;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
     }
 
     .step-number {
-      font-size: 48px;
+      font-size: 52px;
       font-weight: 900;
-      color: var(--viettel-red);
+      color: rgba(227,6,19,0.14);
+      line-height: 1;
       margin-bottom: 16px;
     }
 
-    .score-grid {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 24px;
-    }
-
-    .score-card {
-      background: white;
-      border-radius: 24px;
-      padding: 40px;
-      border: 1px solid #eee;
-    }
-
-    .score-card strong {
-      display: block;
-      font-size: 54px;
-      color: var(--viettel-red);
-      margin-top: 20px;
-    }
-
-    .faq {
-      display: grid;
+    .faq-list {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
       gap: 18px;
     }
 
     .faq-item {
       border: 1px solid #eee;
       border-radius: 18px;
-      padding: 24px;
+      overflow: hidden;
+      background: var(--white);
     }
 
-    .faq-item h4 {
-      margin-bottom: 10px;
-      font-size: 20px;
+    .faq-question {
+      padding: 24px;
+      font-weight: 700;
+      color: var(--black);
+      background: var(--white);
+    }
+
+    .faq-answer {
+      padding: 0 24px 24px;
+      color: var(--gray-1);
     }
 
     .cta-section {
       background: var(--viettel-red);
-      color: white;
+      color: var(--white);
       text-align: center;
-      border-radius: 32px;
-      padding: 80px 40px;
+      border-radius: 40px;
+      margin: 0 20px 96px;
+      padding: 96px 32px;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(36px, 5vw, 60px);
+      margin-bottom: 24px;
+      line-height: 1.1;
     }
 
     .cta-section p {
       max-width: 760px;
-      margin: 20px auto 36px;
-      opacity: .9;
+      margin: 0 auto 36px;
       font-size: 18px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .cta-section .btn-primary {
+      background: var(--white);
+      color: var(--viettel-red);
     }
 
     footer {
       background: var(--black);
-      color: rgba(255,255,255,.75);
-      padding: 70px 0 30px;
+      color: rgba(255,255,255,0.8);
+      padding: 64px 0 40px;
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 50px;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
     }
 
     .footer-title {
-      color: white;
-      margin-bottom: 16px;
-      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 18px;
+      font-size: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,.08);
+      border-top: 1px solid rgba(255,255,255,0.1);
       padding-top: 24px;
+      color: rgba(255,255,255,0.5);
       font-size: 14px;
     }
 
-    @media (max-width: 992px) {
+    @media (max-width: 1100px) {
       .hero-grid,
-      .cards-grid,
-      .steps,
-      .score-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
+      .metrics-grid,
+      .benefits-grid,
+      .analysis-grid,
+      .issues-grid,
+      .solutions-grid,
+      .footer-grid,
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 72px 0;
       }
 
-      .timeline-item {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-links {
+      .nav-menu {
         display: none;
       }
 
-      .hero-card {
-        min-height: auto;
-      }
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    ::selection {
-      background: var(--viettel-red);
-      color: white;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    @media (max-width: 640px) {
-      section {
-        padding: 70px 0;
+      .hero-grid,
+      .metrics-grid,
+      .benefits-grid,
+      .analysis-grid,
+      .issues-grid,
+      .solutions-grid,
+      .footer-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
       }
 
       .hero h1 {
-        font-size: 42px;
+        font-size: 48px;
       }
 
-      .btn {
-        width: 100%;
-      }
-
-      .hero-actions {
-        flex-direction: column;
+      .cta-section {
+        border-radius: 24px;
+        margin-bottom: 72px;
       }
     }
   </style>
-  <meta name="description" content="Landing Page chương trình đào tạo AI nội bộ Viettel Networks" />
-  <meta name="theme-color" content="#E30613" />
-  <meta property="og:title" content="VTNet AI Slide Training" />
-  <meta property="og:description" content="Hướng dẫn tạo Slide bằng AI — Cơ bản và nâng cao" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="./assets/cover.jpg" />
-  <meta property="og:url" content="https://your-domain.vercel.app" />
-  <link rel="icon" href="./assets/favicon.ico" />
 </head>
 <body>
-<!--
-Deployment Guide:
-1. GitHub Pages:
-   - Push project lên GitHub
-   - Vào Settings > Pages
-   - Deploy branch main/root
 
-2. Vercel:
-   - Import GitHub repository
-   - Framework preset: Other
-   - Output directory: ./
-
-Recommended Structure:
-/
-├── index.html
-├── assets/
-│   ├── cover.jpg
-│   ├── favicon.ico
-│   └── images/
-└── README.md
--->
-
-<header>
-  <div class="container navbar">
-    <div class="logo">
-      viettel
-      <span>networks</span>
-    </div>
-
-    <nav class="nav-links">
-      <a href="#gioi-thieu">Giới thiệu</a>
-      <a href="#noi-dung">Nội dung khóa học</a>
-      <a href="#quyen-loi">Quyền lợi</a>
-      <a href="#faq">FAQ</a>
-      <a href="#lien-he">Liên hệ</a>
-    </nav>
-
-    <a class="btn btn-primary" href="#dang-ky">Đăng ký tham gia</a>
-  </div>
-</header>
-
-<section class="hero" id="gioi-thieu">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">CHƯƠNG TRÌNH ĐÀO TẠO NỘI BỘ</div>
-      <h1>HƯỚNG DẪN TẠO SLIDE BẰNG AI</h1>
-      <p>
-        Ứng dụng AI để thiết kế slide chuyên nghiệp, đúng nhận diện thương hiệu Viettel — từ tạo nội dung, dàn trang đến thiết kế Landing Page và tự động hóa công việc.
-      </p>
-
-      <ul class="hero-list">
-        <li>Thực hành trực tiếp với Claude, Gemini, NotebookLM, Canva…</li>
-        <li>Không yêu cầu biết lập trình</li>
-        <li>Phù hợp cho CBCNV cần ứng dụng AI vào công việc hàng ngày</li>
-      </ul>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#dang-ky">Đăng ký ngay</a>
-        <a class="btn btn-secondary" href="#noi-dung">Xem nội dung khóa học</a>
-      </div>
-
-      <div class="hero-meta">
-        <div class="badge">Blended Learning | Online + Offline</div>
-        <div class="badge">08/05/2026 · 8h30 – 12h00</div>
-      </div>
-    </div>
-
-    <div class="hero-card">
-      <div class="mockup">
-        <div class="mockup-top"></div>
-        <div class="mockup-grid">
-          <div class="mockup-box"></div>
-          <div class="mockup-box"></div>
-          <div class="mockup-box"></div>
-        </div>
-      </div>
-
-      <div class="mockup">
-        <div class="mockup-top"></div>
-        <div class="mockup-grid">
-          <div class="mockup-box"></div>
-          <div class="mockup-box"></div>
-          <div class="mockup-box"></div>
-        </div>
-      </div>
-
-      <div class="tools">
-        <div class="tool-pill">Claude</div>
-        <div class="tool-pill">Gemini</div>
-        <div class="tool-pill">NotebookLM</div>
-        <div class="tool-pill">Canva</div>
-        <div class="tool-pill">Gamma</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="trust-bar">
-  <div class="container trust-grid">
-    <div class="trust-item">Đào tạo nội bộ VTNet</div>
-    <div class="trust-item">Claude</div>
-    <div class="trust-item">Gemini</div>
-    <div class="trust-item">Canva</div>
-    <div class="trust-item">NotebookLM</div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <h2 class="section-title">Lợi ích nổi bật</h2>
-    <p class="section-desc">
-      Chương trình tập trung vào ứng dụng AI thực tế trong công việc, giúp tăng tốc thiết kế và chuẩn hóa quy trình làm việc.
-    </p>
-
-    <div class="cards-grid">
-      <div class="card">
-        <div class="card-icon"></div>
-        <h3>Thiết kế Slide nhanh hơn</h3>
-        <p>Ứng dụng AI để xây dựng slide chuyên nghiệp trong thời gian ngắn.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon"></div>
-        <h3>Chuẩn hóa tài liệu</h3>
-        <p>Giúp AI hiểu đúng nội dung và tạo ra kết quả có cấu trúc rõ ràng.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon"></div>
-        <h3>Đúng nhận diện VTNet</h3>
-        <p>Thiết kế theo đúng guideline thương hiệu Viettel Networks.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon"></div>
-        <h3>Ứng dụng thực tế</h3>
-        <p>Áp dụng trực tiếp vào báo cáo, công việc và truyền thông nội bộ.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon"></div>
-        <h3>AI Automation</h3>
-        <p>Tự động hóa các tác vụ lặp lại bằng Claude Skill và workflow AI.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon"></div>
-        <h3>Landing Page bằng AI</h3>
-        <p>Thiết kế Landing Page và public nhanh bằng GitHub.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="dark-section" id="noi-dung">
-  <div class="container">
-    <h2 class="section-title">Nội dung chương trình đào tạo</h2>
-    <p class="section-desc">
-      Từ cơ bản đến nâng cao, tập trung thực hành trực tiếp trên các công cụ AI hiện đại.
-    </p>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-tag">PHẦN CƠ BẢN</div>
-        <div>
-          <h3>Thiết kế Slide bằng AI</h3>
-          <p>Chuẩn hóa tài liệu · Tạo slide bằng Claude/Gemini/NotebookLM · Tinh chỉnh bằng Canva.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-tag">PHẦN NÂNG CAO</div>
-        <div>
-          <h3>Claude Skill & AI Automation</h3>
-          <p>Xây dựng workflow tự động hóa cho báo cáo, slide, công văn và tác vụ lặp lại.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-tag">LANDING PAGE</div>
-        <div>
-          <h3>Xây dựng Landing Page bằng AI</h3>
-          <p>Thiết kế landing page HTML và public nhanh bằng GitHub.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <h2 class="section-title">Quy trình học tập & thực hành</h2>
-    <p class="section-desc">
-      Quy trình triển khai đơn giản, dễ tiếp cận cho cả người mới bắt đầu.
-    </p>
-
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">01</div>
-        <h3>Chuẩn bị</h3>
-        <p>Chuẩn bị tài liệu và tài khoản AI cần thiết.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">02</div>
-        <h3>Thực hành</h3>
-        <p>Tham gia hướng dẫn trực tiếp cùng giảng viên.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">03</div>
-        <h3>Thiết kế</h3>
-        <p>Tạo Slide và Landing Page bằng AI.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">04</div>
-        <h3>Hoàn thiện</h3>
-        <p>Xuất bản sản phẩm và đánh giá đầu ra.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="quyen-loi">
-  <div class="container">
-    <h2 class="section-title">Yêu cầu đầu ra & quyền lợi học viên</h2>
-    <p class="section-desc">
-      Học viên hoàn thành sản phẩm thực tế và nhận bộ tài nguyên hỗ trợ ứng dụng AI trong công việc.
-    </p>
-
-    <div class="score-grid">
-      <div class="score-card">
-        <h3>Thiết kế Slide bằng AI</h3>
-        <p>01 sản phẩm thực hành hoàn chỉnh.</p>
-        <strong>8 ĐIỂM</strong>
-      </div>
-
-      <div class="score-card">
-        <h3>Landing Page</h3>
-        <p>01 Landing Page hoàn chỉnh phục vụ công việc thực tế.</p>
-        <strong>2 ĐIỂM</strong>
-      </div>
-    </div>
-
-    <div style="margin-top:40px;" class="cards-grid">
-      <div class="card">
-        <h3>Chứng nhận nội bộ</h3>
-        <p>Hoàn thành chương trình đào tạo theo chuẩn VTNet.</p>
-      </div>
-
-      <div class="card">
-        <h3>Bộ Prompt mẫu</h3>
-        <p>Có thể sử dụng ngay cho công việc hàng ngày.</p>
-      </div>
-
-      <div class="card">
-        <h3>Tài liệu mở rộng</h3>
-        <p>Claude for Excel, Word, Chrome Extension và các use case thực tế.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="container">
-    <h2 class="section-title">FAQ</h2>
-    <p class="section-desc">
-      Một số câu hỏi thường gặp trước khi tham gia chương trình.
-    </p>
-
-    <div class="faq">
-      <div class="faq-item">
-        <h4>Khóa học có yêu cầu biết lập trình không?</h4>
-        <p>Không. Nội dung được thiết kế phù hợp cho người mới bắt đầu.</p>
-      </div>
-
-      <div class="faq-item">
-        <h4>Có cần tài khoản AI trả phí không?</h4>
-        <p>Khuyến khích có để trải nghiệm đầy đủ tính năng.</p>
-      </div>
-
-      <div class="faq-item">
-        <h4>Học online được không?</h4>
-        <p>Có. Chương trình triển khai theo hình thức Blended Learning.</p>
-      </div>
-
-      <div class="faq-item">
-        <h4>Có sản phẩm thực hành không?</h4>
-        <p>Có. Học viên phải hoàn thiện Slide AI và Landing Page.</p>
-      </div>
-
-      <div class="faq-item">
-        <h4>Có chứng nhận hoàn thành không?</h4>
-        <p>Có. Học viên hoàn thành đầu ra sẽ nhận xác nhận nội bộ.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="dang-ky">
-  <div class="container">
-    <div class="cta-section">
-      <h2 class="section-title">SẴN SÀNG ỨNG DỤNG AI VÀO CÔNG VIỆC?</h2>
-      <p>
-        Tham gia chương trình để thiết kế slide chuyên nghiệp, xây dựng landing page và tự động hóa công việc bằng AI.
-      </p>
-
-      <a class="btn btn-secondary" style="background:white;color:#E30613;border:none;" href="#lien-he">
-        Đăng ký tham gia ngay
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <img src="IN3_Viettel Networks-02.png" alt="Viettel Networks Logo">
       </a>
 
-      <p style="margin-top:20px;font-size:14px;opacity:.8;">
-        Hạn đăng ký trước ngày 06/05/2026
-      </p>
-    </div>
-  </div>
-</section>
+      <nav class="nav-menu">
+        <a href="#tong-quan">Tổng quan</a>
+        <a href="#ket-qua">Kết quả triển khai</a>
+        <a href="#hien-trang">Hiện trạng dữ liệu</a>
+        <a href="#giai-phap">Giải pháp</a>
+        <a href="#faq">FAQ</a>
+      </nav>
 
-<footer id="lien-he">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="logo" style="margin-bottom:20px;">
-          viettel
-          <span style="color:white;">networks</span>
+      <a href="#cta" class="btn btn-primary">Xem Báo Cáo</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="tong-quan">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="eyebrow">BÁO CÁO QUÝ 2/2025</div>
+
+          <h1>Đồng Bộ Dữ Liệu Tài Sản Trên SAP</h1>
+
+          <p>
+            Báo cáo kết quả triển khai rà soát và đồng bộ mã tài sản theo Kế hoạch 3333/KH-ĐT-QLTS, hướng đến tối ưu hóa công tác quản trị tài sản trên hệ thống SAP của Tập đoàn.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#ket-qua" class="btn btn-primary">Xem Kết Quả Đồng Bộ</a>
+            <a href="#giai-phap" class="btn btn-secondary">Xem Chi Tiết Báo Cáo</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-inline">
+              <strong>117%</strong>
+              <span>Kế hoạch hoàn thành</span>
+            </div>
+
+            <div class="metric-inline">
+              <strong>14.569</strong>
+              <span>MTS được xử lý</span>
+            </div>
+          </div>
         </div>
-        <p>
-          Chương trình đào tạo nội bộ hướng dẫn ứng dụng AI trong thiết kế Slide và Landing Page.
+
+        <div class="hero-visual">
+          <div class="dashboard-card">
+            <div class="dashboard-label">Tỷ lệ hoàn thành kế hoạch</div>
+            <div class="dashboard-value">117%</div>
+            <div class="dashboard-progress">
+              <span></span>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="dashboard-label">Tổng MTS được xử lý</div>
+            <div class="dashboard-value">14.569</div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="dashboard-label">MTS rà soát hoàn tất</div>
+            <div class="dashboard-value">6.972 / 6.972</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="ket-qua">
+      <div class="container">
+
+        <h2 class="section-title">Kết Quả Triển Khai Nổi Bật</h2>
+        <p class="section-subtitle">
+          TT.KTKV2 đã hoàn thành vượt mức chỉ tiêu Quý 2/2025 với nhiều kết quả nổi bật trong công tác rà soát và đồng bộ dữ liệu tài sản.
         </p>
+
+        <div class="metrics-grid">
+
+          <div class="metric-card">
+            <h3>117%</h3>
+            <p>Hoàn thành vượt mức kế hoạch Quý 2.</p>
+          </div>
+
+          <div class="metric-card">
+            <h3>2.859</h3>
+            <p>MTS đồng bộ thành công trên tổng kế hoạch 2.440 MTS.</p>
+          </div>
+
+          <div class="metric-card">
+            <h3>11.710+</h3>
+            <p>MTS được xử lý chủ động ngoài kế hoạch.</p>
+          </div>
+
+          <div class="metric-card">
+            <h3>14.569</h3>
+            <p>Tổng số tài sản được xử lý và đồng bộ.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="analysis-section">
+      <div class="container">
+
+        <h2 class="section-title">Giá Trị Mang Lại Từ Đồng Bộ Dữ Liệu</h2>
+
+        <div class="benefits-grid">
+
+          <div class="benefit-card">
+            <div class="benefit-icon">01</div>
+            <h3>Tăng Độ Chính Xác Dữ Liệu</h3>
+            <p>Chuẩn hóa dữ liệu giúp giảm sai lệch và nâng cao khả năng kiểm soát tài sản trên SAP.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">02</div>
+            <h3>Tối Ưu Quản Trị Tài Sản</h3>
+            <p>Hỗ trợ quản lý tập trung và nâng cao hiệu quả vận hành toàn hệ thống.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">03</div>
+            <h3>Rà Soát Serial Hiệu Quả</h3>
+            <p>Tăng khả năng xác định vị trí và trạng thái tài sản thực tế.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">04</div>
+            <h3>Chuẩn Hóa Dữ Liệu Vận Hành</h3>
+            <p>Tạo nền tảng dữ liệu ổn định phục vụ quản trị và triển khai lâu dài.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="hien-trang">
+      <div class="container">
+
+        <h2 class="section-title">Phân Tích Hiện Trạng Dữ Liệu</h2>
+        <p class="section-subtitle">
+          Dữ liệu tài sản được phân loại nhằm phục vụ quá trình xử lý và đồng bộ hiệu quả hơn.
+        </p>
+
+        <div class="analysis-grid">
+
+          <div class="analysis-card">
+            <h3>4.450 MTS có mã vật tư</h3>
+            <p>
+              Phần lớn tài sản có đầy đủ thông tin serial, hỗ trợ thuận lợi cho việc xác định vị trí và thực hiện đồng bộ dữ liệu.
+            </p>
+
+            <div class="chart">
+              <span style="width: 72%"></span>
+            </div>
+          </div>
+
+          <div class="analysis-card">
+            <h3>2.522 MTS không có mã vật tư</h3>
+            <p>
+              Nhóm tài sản khó xác định nguồn gốc do không có hàng vật lý hoặc thông tin tên tài sản chưa rõ ràng.
+            </p>
+
+            <div class="chart">
+              <span style="width: 38%"></span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+
+        <h2 class="section-title">Quy Trình Đồng Bộ Dữ Liệu</h2>
+        <p class="section-subtitle">
+          Quy trình triển khai được thực hiện theo từng bước nhằm đảm bảo độ chính xác và tính đồng bộ dữ liệu trên hệ thống SAP.
+        </p>
+
+        <div class="steps-grid">
+
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Rà Soát Mã Tài Sản</h3>
+            <p>Kiểm tra hiện trạng dữ liệu và đối chiếu danh sách tài sản.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Đối Chiếu Serial</h3>
+            <p>Đồng bộ dữ liệu serial giữa hệ thống Tích hợp 2.0 và SAP.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Phân Loại Dữ Liệu</h3>
+            <p>Xác định nhóm tài sản đủ và thiếu dữ liệu để xử lý.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">04</div>
+            <h3>Xử Lý Dữ Liệu Lỗi</h3>
+            <p>Chuẩn hóa, loại bỏ và cập nhật dữ liệu chưa chính xác.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">05</div>
+            <h3>Hoàn Thiện Đồng Bộ</h3>
+            <p>Tối ưu hệ thống dữ liệu phục vụ quản trị tập trung.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="analysis-section">
+      <div class="container">
+
+        <h2 class="section-title">Các Vấn Đề Cần Tiếp Tục Xử Lý</h2>
+
+        <div class="issues-grid">
+
+          <div class="issue-card">
+            <div class="issue-icon">!</div>
+            <h3>Sai Định Tuyến Serial</h3>
+            <p>Hơn 2.700 serial bị gán sai đơn vị do khác biệt dữ liệu giữa hệ thống Tích hợp 2.0 và SAP.</p>
+          </div>
+
+          <div class="issue-card">
+            <div class="issue-icon">!</div>
+            <h3>Thiếu Dữ Liệu Quan Trọng</h3>
+            <p>Nhiều MTS thiếu số PXK, mã quản lý và mã công trình sau khi chuyển đổi dữ liệu.</p>
+          </div>
+
+          <div class="issue-card">
+            <div class="issue-icon">!</div>
+            <h3>Lỗi Định Dạng Serial</h3>
+            <p>94 serial xuất hiện ký tự không hợp lệ gây khó khăn trong xác định tài sản.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="giai-phap">
+      <div class="container">
+
+        <h2 class="section-title">Giải Pháp & Hướng Hành Động</h2>
+        <p class="section-subtitle">
+          Các giải pháp được đề xuất nhằm hoàn thiện công tác đồng bộ dữ liệu tài sản trên hệ thống SAP.
+        </p>
+
+        <div class="solutions-grid">
+
+          <div class="solution-card">
+            <div class="solution-icon">✓</div>
+            <h3>Chuẩn Hóa Serial</h3>
+            <p>Gán lại mã tài sản đúng serial và xử lý các mã trùng lặp.</p>
+          </div>
+
+          <div class="solution-card">
+            <div class="solution-icon">✓</div>
+            <h3>Xử Lý Mã Lỗi</h3>
+            <p>Hủy các serial không xác định được tài sản thực tế.</p>
+          </div>
+
+          <div class="solution-card">
+            <div class="solution-icon">✓</div>
+            <h3>Bổ Sung Dữ Liệu</h3>
+            <p>Cập nhật đầy đủ thông tin tài chính và mã vật tư liên quan.</p>
+          </div>
+
+          <div class="solution-card">
+            <div class="solution-icon">✓</div>
+            <h3>Cô Lập Dữ Liệu Thiếu</h3>
+            <p>Chuyển các mã chưa đủ thông tin sang nhóm xử lý riêng.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+
+        <h2 class="section-title">Câu Hỏi Thường Gặp</h2>
+
+        <div class="faq-list">
+
+          <div class="faq-item">
+            <div class="faq-question">Đồng bộ MTS trên SAP nhằm mục tiêu gì?</div>
+            <div class="faq-answer">
+              Chuẩn hóa dữ liệu tài sản nhằm nâng cao hiệu quả quản trị và vận hành hệ thống tập trung.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Vì sao xuất hiện serial sai định tuyến?</div>
+            <div class="faq-answer">
+              Do sự khác biệt dữ liệu giữa phần mềm Tích hợp 2.0 và SAP trong quá trình chuyển đổi.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Các mã tài sản lỗi được xử lý như thế nào?</div>
+            <div class="faq-answer">
+              Các serial lỗi sẽ được rà soát, chuẩn hóa hoặc hủy theo quy trình quản trị dữ liệu.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">Dữ liệu thiếu sẽ được xử lý ra sao?</div>
+            <div class="faq-answer">
+              Các mã thiếu dữ liệu sẽ được cô lập và tiếp tục xử lý sau khi được bổ sung đầy đủ thông tin.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="cta-section">
+
+        <h2>Đồng Bộ Dữ Liệu Chính Xác — Tối Ưu Quản Trị Tài Sản</h2>
+
+        <p>
+          Tiếp tục hoàn thiện hệ thống dữ liệu tài sản tập trung, nâng cao hiệu quả quản lý và vận hành trên nền tảng SAP.
+        </p>
+
+        <a href="#" class="btn btn-primary">Xem Báo Cáo Chi Tiết</a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <img src="IN3_Viettel Networks-03.png" alt="Viettel Networks" style="width:180px; margin-bottom:24px;">
+          <p>
+            Báo cáo kết quả triển khai đồng bộ dữ liệu tài sản Quý 2/2025 của TT.KTKV2 trên hệ thống SAP.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Điều Hướng</h3>
+          <div class="footer-links">
+            <a href="#tong-quan">Tổng quan</a>
+            <a href="#ket-qua">Kết quả</a>
+            <a href="#giai-phap">Giải pháp</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Thông Tin</h3>
+          <div class="footer-links">
+            <span>TT.KTKV2</span>
+            <span>Báo cáo Quý 2/2025</span>
+            <span>[CẦN BỔ SUNG] Liên hệ</span>
+          </div>
+        </div>
+
       </div>
 
-      <div>
-        <div class="footer-title">Thông tin liên hệ</div>
-        <p>Nguyễn Hữu Tài</p>
-        <p>Phòng Tổng hợp – Tổng Công ty Mạng lưới</p>
-        <p>0985009627</p>
-        <p>taihn@viettel.com.vn</p>
+      <div class="footer-bottom">
+        © 2025 Viettel Networks (VTNet) · Tài liệu nội bộ · Không phân phối ra ngoài.
       </div>
 
-      <div>
-        <div class="footer-title">Thông tin bổ sung</div>
-        <p>[CẦN BỔ SUNG] Chính sách bảo mật</p>
-        <p>[CẦN BỔ SUNG] Điều khoản sử dụng</p>
-      </div>
     </div>
-
-    <div class="footer-bottom">
-      © 2026 Viettel Networks — Internal Training Program
-    </div>
-  </div>
-</footer>
-
-<script>
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-</script>
+  </footer>
 
 </body>
 </html>
